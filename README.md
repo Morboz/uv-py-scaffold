@@ -13,7 +13,7 @@ A command-line tool for quickly creating modern Python projects with best practi
 - **Python version control** - Specify Python version (default: 3.9)
 - **App types** - Create either libraries or executable CLI applications
 
-## Quick Start
+## Installation
 
 ### Install uv (if you haven't already)
 
@@ -21,41 +21,59 @@ A command-line tool for quickly creating modern Python projects with best practi
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
+### Option 1: Install directly from GitHub (recommended)
+
+```bash
+uv pip install https://github.com/Morboz/uv-py-scaffold.git
+```
+
+### Option 2: Use from source (for development)
+
+```bash
+git clone <repository-url>
+cd uv-py-scaffold
+uv sync
+```
+
+
+## Quick Start
+
 ### Use the scaffold
 
 ```bash
 # Basic usage
-python scaffold.py myproject
+uv run scaffold myproject
 
 # With specific Python version
-python scaffold.py myproject --python-version 3.11
+uv run scaffold myproject --python-version 3.11
 
 # With pytest and git
-python scaffold.py myproject --pytest --git
+uv run scaffold myproject --pytest --git
 
 # Create a CLI application
-python scaffold.py myproject --app-type app
+uv run scaffold myproject --app-type app
 
 # Create a CLI app with all features
-python scaffold.py myproject --app-type app --pytest --git
+uv run scaffold myproject --app-type app --pytest --git
 
 # Custom output directory
-python scaffold.py myproject -o /path/to/projects
+uv run scaffold myproject -o /path/to/projects
 ```
 
 ## Command-Line Options
 
 ```
-usage: scaffold.py [-h] [-o OUTPUT] [--pytest] [--git]
-                   [--python-version PYTHON_VERSION] [--yes]
-                   name
+usage: scaffold [-h] [-o OUTPUT] [--pytest] [--git]
+                [--python-version PYTHON_VERSION] [--app-type {lib,app}]
+                [--yes]
+                name
 
 Create a new Python project with uv, ruff, and pre-commit
 
 positional arguments:
   name                  Name of the project to create
 
-optional arguments:
+options:
   -h, --help            show this help message and exit
   -o OUTPUT, --output OUTPUT
                         Output directory (default: current directory)
@@ -227,6 +245,50 @@ uv run pytest
 # Run tests with coverage
 uv run pytest --cov=myproject
 ```
+
+## Migration from v0.x
+
+If you were using the previous version of the scaffold (v0.x) with `python scaffold.py`, here's how to migrate:
+
+### For existing users of `python scaffold.py`
+
+**Option 1: Use uv run from source (immediate, no installation)**
+
+```bash
+cd /path/to/uv-py-scaffold
+uv sync
+uv run scaffold myproject
+```
+
+**Option 2: Install as package (recommended)**
+
+```bash
+uv pip install uv-py-scaffold
+# Now you can use it anywhere
+uv run scaffold myproject
+# Or install it as a console script
+uv pip install -e .
+scaffold myproject  # Direct command
+```
+
+**What changed:**
+
+- ✅ Same command-line interface and options
+- ✅ Same generated project structure
+- ✅ Same features (pytest, git, app types, etc.)
+- ✅ Modern Python packaging standards
+- ✅ Better integration with uv ecosystem
+- ✅ Standard console script entry point
+- ⚠️ Old `python scaffold.py` command no longer works
+
+### For package maintainers
+
+The scaffold is now a proper Python package with:
+
+- Console script entry point: `scaffold`
+- Package metadata in `pyproject.toml`
+- Modern packaging with hatchling
+- Installable via `uv pip install uv-py-scaffold`
 
 ## Requirements
 
