@@ -554,8 +554,8 @@ def create_scaffold(
         print(f"  uv run pytest  # Run tests")
 
     if app_type == "app":
-        print(f"uv run {project_name}  # Run the CLI application")
-        print(f"uv run {project_name} --name Alice  # Run with options")
+        print(f"  uv run {project_name}  # Run the CLI application")
+        print(f"  uv run {project_name} --name Alice  # Run with options")
 
     print(f"  source .venv/bin/activate  # or .venv\\Scripts\\activate on Windows")
 
